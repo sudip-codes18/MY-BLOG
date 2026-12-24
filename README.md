@@ -25,6 +25,8 @@
 
 - **Headless CMS integration** — Write, edit, and publish posts directly from Sanity Studio without touching frontend code.
 - **Chronological feed** — Posts are automatically grouped by year with a horizontal card layout and cover image
+- > [!IMPORTANT]
+> **The animation below shows the Sanity workflow: Write → Edit → Publish** 👇
 - ![Write, edit, publish](./assets/write-edit-publish.svg)
 
 
