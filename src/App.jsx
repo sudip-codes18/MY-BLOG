@@ -5,7 +5,7 @@ import { PortableText } from '@portabletext/react'
 import './App.css'
 
 const client = createClient({
-  projectId: 'znd922gr', 
+  projectId: 'znd922gr',
   dataset: 'production',
   useCdn: false,
   apiVersion: '2026-01-01',
@@ -90,6 +90,30 @@ export default function App() {
   }, {})
 
   const sortedYears = Object.keys(postsByYear).sort((a, b) => b - a)
+
+  const handleOpenPost = async (post) => {
+    setSelectedPost(post)
+
+    try {
+      const res = await fetch('/api/view', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: post._id }),
+      })
+
+      if (!res.ok) return
+      const data = await res.json()
+
+      setSelectedPost((prev) =>
+        prev && prev._id === post._id ? { ...prev, views: data.views } : prev
+      )
+      setPosts((prev) =>
+        prev.map((p) => (p._id === post._id ? { ...p, views: data.views } : p))
+      )
+    } catch (err) {
+      console.error('Could not increment views:', err)
+    }
+  }
 
   const ThemeButton = () => (
     <button
@@ -176,7 +200,7 @@ export default function App() {
               <article
                 key={post._id}
                 className="post-card"
-                onClick={() => setSelectedPost(post)}
+                onClick={() => handleOpenPost(post)}
               >
                 <div className="thumb-wrap">
                   {post.mainImage ? (
@@ -202,7 +226,7 @@ export default function App() {
                     {post.category && (
                       <>
                         <span>•</span>
-                        <span>{post.category}</span>
+                        <span>{selectedPost?.category || post.category}</span>
                       </>
                     )}
                   </div>
